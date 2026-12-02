@@ -1,0 +1,29 @@
+# ICEAOS Remote server: the open-source rustdesk-server (hbbs + hbbr).
+# Run on the server with:  docker compose up -d
+# The key pair is created in ./data on first start; the public key
+# (data/id_ed25519.pub) goes into the ICEAOS_PUBKEY repository variable.
+# Never copy data/id_ed25519 (the private key) anywhere.
+#
+# Ports to open on the server and in the cloud firewall:
+#   TCP 21115, 21116, 21117   UDP 21116
+
+services:
+  hbbs:
+    container_name: iceaos-hbbs
+    image: rustdesk/rustdesk-server:latest
+    command: hbbs
+    volumes:
+      - ./data:/root
+    network_mode: host
+    depends_on:
+      - hbbr
+    restart: unless-stopped
+
+  hbbr:
+    container_name: iceaos-hbbr
+    image: rustdesk/rustdesk-server:latest
+    command: hbbr
+    volumes:
+      - ./data:/root
+    network_mode: host
+    restart: unless-stopped
