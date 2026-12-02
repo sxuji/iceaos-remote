@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>ICEAOS Remote · tasarım yönleri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#f5f5f7;--bg:#0b0b0c;--panel:#141416;--dim:#8a8a90;--line:#3a3a3f;--ok:#7CFFB2;
+        --mono:"Cascadia Mono","Cascadia Code",Consolas,monospace;--piksel:"Pixelify Sans","Cascadia Mono",monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#1d1d1f;color:var(--ink);font-family:Inter,system-ui,sans-serif;padding:40px;display:flex;flex-direction:column;gap:44px;align-items:center}
+  h1.sayfa{font-weight:900;font-size:28px;letter-spacing:.02em}
+  .etiket{font-family:var(--mono);font-size:13px;color:var(--dim);margin-bottom:10px;width:760px}
+  .etiket b{color:var(--ink);font-family:Inter;font-weight:800;font-size:18px;margin-right:10px}
+  .pencere{width:760px;height:480px;background:var(--bg);border-radius:10px;overflow:hidden;position:relative;box-shadow:0 20px 60px #0008}
+  .ust{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:12px;color:var(--dim)}
+  .ust .sol{display:flex;gap:8px;align-items:center;color:var(--ink);font-weight:600}
+  .ust .tuslar{letter-spacing:14px;font-family:var(--mono)}
+  svg.sh{display:block}
+  .adres{position:absolute;right:14px;bottom:10px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+
+  /* A · Buz paneli */
+  .a .govde{display:grid;grid-template-columns:1fr 1fr;height:calc(100% - 34px);border-top:1px dotted var(--line)}
+  .a .kol{padding:28px 30px}
+  .a .kol+.kol{border-left:1px dotted var(--line)}
+  .a h2{font-weight:900;font-size:30px;line-height:1;letter-spacing:-.01em;margin-bottom:22px}
+  .a .k{font-family:var(--mono);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em;margin:18px 0 6px}
+  .a .id{font-family:var(--mono);font-size:34px;font-weight:700;letter-spacing:.06em}
+  .a .sifre{font-family:var(--mono);font-size:18px;letter-spacing:.3em;color:var(--dim)}
+  .a .durum{margin-top:26px;padding-top:14px;border-top:1px dotted var(--line);font-size:13px;display:flex;gap:8px;align-items:center}
+  .a .nokta{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+  .a input{width:100%;background:transparent;border:1px dotted var(--ink);color:var(--ink);font-family:var(--mono);font-size:22px;padding:14px;letter-spacing:.08em}
+  .a button{margin-top:14px;width:100%;background:var(--ink);color:var(--bg);border:0;font-weight:900;font-size:16px;padding:14px;letter-spacing:.04em}
+  .a .liste{margin-top:22px}
+  .a .satir{display:flex;justify-content:space-between;font-size:13px;padding:9px 0;border-bottom:1px dotted var(--line)}
+  .a .satir span:last-child{font-family:var(--mono);color:var(--dim)}
+
+  /* B · Konsol */
+  .b{font-family:var(--mono)}
+  .b .govde{padding:22px 28px;height:calc(100% - 34px);border-top:1px dashed var(--line)}
+  .b .baslik{font-family:var(--piksel);font-weight:700;font-size:40px;letter-spacing:.02em}
+  .b .alt{color:var(--dim);font-size:12px;margin:4px 0 20px}
+  .b .kutu{border:1px dashed var(--line);padding:16px 18px;margin-bottom:14px;position:relative}
+  .b .kutu .ad{position:absolute;top:-9px;left:12px;background:var(--bg);padding:0 6px;font-size:11px;color:var(--dim)}
+  .b .id{font-size:30px;font-weight:700;letter-spacing:.08em}
+  .b .ok{color:var(--ok)}
+  .b .istem{font-size:20px;display:flex;gap:10px;align-items:center}
+  .b .imlec{width:12px;height:22px;background:var(--ink);animation:yan 1s steps(1) infinite}
+  @keyframes yan{50%{opacity:0}}
+  .b .kayit{font-size:12px;color:var(--dim);line-height:1.9}
+  @media (prefers-reduced-motion:reduce){.b .imlec{animation:none}}
+
+  /* C · Büyük harf */
+  .c .govde{height:calc(100% - 34px);display:grid;grid-template-rows:auto 1fr;border-top:1px dotted var(--line)}
+  .c .bant{padding:20px 30px 16px;display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px dotted var(--line)}
+  .c .dev{font-weight:900;font-size:64px;line-height:.85;letter-spacing:-.03em}
+  .c .dev em{font-style:normal;font-family:var(--piksel);font-weight:500;font-size:22px;letter-spacing:.04em;display:block;margin-top:8px;color:var(--dim)}
+  .c .bant .id{text-align:right;font-family:var(--mono)}
+  .c .bant .id small{display:block;font-size:11px;color:var(--dim);letter-spacing:.14em}
+  .c .bant .id b{font-size:30px;letter-spacing:.06em}
+  .c .izgara{display:grid;grid-template-columns:repeat(3,1fr)}
+  .c .hucre{padding:20px 22px 34px;border-right:1px dotted var(--line);display:flex;flex-direction:column;justify-content:space-between}
+  .c .hucre:last-child{border-right:0}
+  .c .hucre .ad{font-weight:800;font-size:17px}
+  .c .hucre .bilgi{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:4px}
+  .c .hucre .git{margin-top:18px;border:1px dotted var(--ink);text-align:center;padding:10px;font-weight:800;font-size:13px}
+  .c .hucre.yeni{background:repeating-linear-gradient(45deg,transparent 0 8px,#ffffff08 8px 9px)}
+  .c .hucre.yeni .git{background:var(--ink);color:var(--bg);border-style:solid}
+  .c .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:6px}
+  .c .dot.kapali{background:var(--line)}
+</style>
+</head>
+<body>
+<h1 class="sayfa">ICEAOS Remote · üç yön</h1>
+
+<!-- ortak shuriken: resmi iceaos-isaret-beyaz.svg yolu, değiştirilmeden -->
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="sh" viewBox="0 0 100 100"><path fill="#f5f5f7" fill-rule="evenodd" d="M50 2Q54 26 62 38Q78 36 98 50Q74 54 62 62Q64 78 50 98Q46 74 38 62Q22 64 2 50Q26 46 38 38Q36 22 50 2ZM50 43a7 7 0 1 0 0 14a7 7 0 1 0 0-14Z"/></symbol></defs></svg>
+
+<div>
+  <div class="etiket"><b>A · Buz paneli</b>ikiye bölünmüş ekran, noktalı çizgiler, kalın başlık. Sol: bu bilgisayar, sağ: bağlan.</div>
+  <div class="pencere a">
+    <div class="ust"><div class="sol"><svg class="sh" width="16" height="16"><use href="#sh"/></svg>ICEAOS Remote</div><div class="tuslar">– ▢ ✕</div></div>
+    <div class="govde">
+      <div class="kol">
+        <h2>Bu<br>bilgisayar</h2>
+        <div class="k">Kimlik</div><div class="id">482 913 076</div>
+        <div class="k">Kalıcı şifre</div><div class="sifre">••••••••••</div>
+        <div class="durum"><span class="nokta"></span>Sunucuya bağlı · bağlantı bekleniyor</div>
+      </div>
+      <div class="kol">
+        <h2>Uzak<br>bilgisayar</h2>
+        <input value="315 220 941" aria-label="Kimlik">
+        <button>BAĞLAN</button>
+        <div class="liste">
+          <div class="satir"><span>Kasa 1 · İstanbul</span><span>315 220 941</span></div>
+          <div class="satir"><span>Kasa 2 · İstanbul</span><span>702 118 554</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="adres">iceaos.com</div>
+  </div>
+</div>
+
+<div>
+  <div class="etiket"><b>B · Konsol</b>her şey kod yazısıyla, piksel başlık, kesik çizgili kutular, yanıp sönen imleç.</div>
+  <div class="pencere b">
+    <div class="ust"><div class="sol"><svg class="sh" width="16" height="16"><use href="#sh"/></svg>iceaos-remote</div><div class="tuslar">– ▢ ✕</div></div>
+    <div class="govde">
+      <div class="baslik">ICEAOS REMOTE</div>
+      <div class="alt">// sunucu: <span class="ok">bağlı</span> · şifreli bağlantı</div>
+      <div class="kutu"><span class="ad">bu bilgisayar</span><div class="id">482 913 076</div></div>
+      <div class="kutu"><span class="ad">bağlan</span><div class="istem">&gt; 315 220 941<span class="imlec"></span></div></div>
+      <div class="kayit">[21:04] kasa-1 · istanbul · son bağlantı 12 dk<br>[20:41] kasa-2 · istanbul · çevrim dışı</div>
+    </div>
+    <div class="adres">iceaos.com</div>
+  </div>
+</div>
+
+<div>
+  <div class="etiket"><b>C · Büyük harf</b>üstte dev başlık bandı, altta kasalar ızgara halinde, tek tıkla bağlan.</div>
+  <div class="pencere c">
+    <div class="ust"><div class="sol"><svg class="sh" width="16" height="16"><use href="#sh"/></svg>ICEAOS Remote</div><div class="tuslar">– ▢ ✕</div></div>
+    <div class="govde">
+      <div class="bant">
+        <div class="dev">REMOTE<em>bağlantı bekleniyor</em></div>
+        <div class="id"><small>BU BİLGİSAYAR</small><b>482 913 076</b></div>
+      </div>
+      <div class="izgara">
+        <div class="hucre"><div><div class="ad"><span class="dot"></span>Kasa 1</div><div class="bilgi">İstanbul · 315 220 941</div></div><div class="git">BAĞLAN</div></div>
+        <div class="hucre"><div><div class="ad"><span class="dot kapali"></span>Kasa 2</div><div class="bilgi">İstanbul · çevrim dışı</div></div><div class="git">BAĞLAN</div></div>
+        <div class="hucre yeni"><div><div class="ad">Kimlikle bağlan</div><div class="bilgi">9 haneli kimliği yaz</div></div><div class="git">KİMLİK GİR</div></div>
+      </div>
+    </div>
+    <div class="adres">iceaos.com</div>
+  </div>
+</div>
+</body>
+</html>

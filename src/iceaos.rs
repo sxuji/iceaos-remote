@@ -22,6 +22,11 @@ pub fn apply() {
     );
     overwrite.insert(keys::OPTION_APPROVE_MODE.to_owned(), "password".to_owned());
     drop(overwrite);
+    // ICEAOS look: dark theme unless the user picks another one.
+    config::DEFAULT_LOCAL_SETTINGS
+        .write()
+        .unwrap()
+        .insert("theme".to_owned(), "dark".to_owned());
     // No "Powered by" line under the main window.
     config::BUILTIN_SETTINGS
         .write()
