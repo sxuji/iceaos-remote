@@ -177,8 +177,8 @@ jobs:
           python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/ICEAOS-Remote.exe
           popd
           mkdir -p ./out
-          tag="${RELEASE_TAG:-dev}"
-          cp ./target/release/rustdesk-portable-packer.exe "./out/ICEAOS-Remote-${tag}-x64.exe"
+          # Fixed name so releases/latest/download/ICEAOS-Remote-x64.exe always points at the newest build.
+          cp ./target/release/rustdesk-portable-packer.exe "./out/ICEAOS-Remote-x64.exe"
           ls -l ./out
 
       - name: Upload build
@@ -194,6 +194,6 @@ jobs:
           tag_name: ${{ env.RELEASE_TAG }}
           name: ICEAOS Remote ${{ env.RELEASE_TAG }}
           body: |
-            ICEAOS Remote for Windows (x64), based on RustDesk ${{ env.UPSTREAM_VERSION }}.
-            Download `ICEAOS-Remote-${{ env.RELEASE_TAG }}-x64.exe` and double-click it.
+            ICEAOS Remote for Windows (x64).
+            Download `ICEAOS-Remote-x64.exe` and double-click it.
           files: out/*.exe

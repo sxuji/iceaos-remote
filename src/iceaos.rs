@@ -21,4 +21,10 @@ pub fn apply() {
         "use-permanent-password".to_owned(),
     );
     overwrite.insert(keys::OPTION_APPROVE_MODE.to_owned(), "password".to_owned());
+    drop(overwrite);
+    // No "Powered by" line under the main window.
+    config::BUILTIN_SETTINGS
+        .write()
+        .unwrap()
+        .insert(keys::OPTION_HIDE_POWERED_BY_ME.to_owned(), "Y".to_owned());
 }
