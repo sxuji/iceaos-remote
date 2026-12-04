@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="iceaos/assets/iceaos-simge.svg" width="96" alt="ICEAOS Remote">
+  <img src="iceaos/assets/iceaos-simge-512.png" width="96" height="96" alt="ICEAOS Remote logosu">
 </p>
 
 <h1 align="center">ICEAOS Remote</h1>
@@ -9,14 +9,15 @@
   Self-hosted remote desktop. One-file installer for Windows.
 </p>
 
-## ⬇ İndir / Download
+## İndir / Download
 
 <p align="center">
   <a href="https://github.com/sxuji/iceaos-remote/releases/latest/download/ICEAOS-Remote-x64.exe"><b>ICEAOS-Remote-x64.exe</b></a> · Windows 10 / 11 (64 bit)
 </p>
 
-> İlk sürüm sunucu kurulumu bitince bu bağlantıda olacak. Bağlantı her zaman en son sürümü indirir.
-> The first release appears at this link once the server is set up. The link always serves the newest build.
+> [!NOTE]
+> İlk sürüm henüz yayımlanmadı; sunucu kurulumu bitince bu bağlantı dosyayı indirir ve her zaman en son sürümü verir.<br>
+> The first release is not out yet. Once the server is set up, this link downloads the file and always serves the newest build.
 
 Tüm sürümler / All releases: [Releases](https://github.com/sxuji/iceaos-remote/releases)
 
