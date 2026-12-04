@@ -16,8 +16,8 @@
 </p>
 
 > [!NOTE]
-> İlk sürüm henüz yayımlanmadı; sunucu kurulumu bitince bu bağlantı dosyayı indirir ve her zaman en son sürümü verir.<br>
-> The first release is not out yet. Once the server is set up, this link downloads the file and always serves the newest build.
+> Bu bağlantı her zaman en son sürümü indirir. Bağlantı ICEAOS'un kendi sunucusu üzerinden kurulur; bilgisayarın ICEAOS ağında (Tailscale) olması gerekir.<br>
+> This link always downloads the newest build. Connections go through ICEAOS's own server, so the computer must be on the ICEAOS network (Tailscale).
 
 Tüm sürümler / All releases: [Releases](https://github.com/sxuji/iceaos-remote/releases)
 
