@@ -3,7 +3,7 @@
 # - Her 5 dakikada dis adres degisti mi bakan bir gorev kurar (ddns).
 # - Guvenlik duvarinda 21115-21117 TCP + 21116 UDP kurallarini her yere acar.
 # - hbbs'e yeni relay adresini verir ve sunucuyu yeniden baslatir.
-# Cloudflare anahtarini (yalniz iceaos.com DNS duzenleme yetkili) Batuhan girer; dosyaya
+# Cloudflare anahtarini (yalniz iceaos.com DNS duzenleme yetkili) sunucu sahibi girer; dosyaya
 # yalniz SYSTEM ve Yoneticiler okuyabilir izniyle yazilir. Hicbir sey silmez. Yonetici gerekir.
 param([string]$Ad = 'remote.iceaos.com', [string]$Bolge = 'iceaos.com')
 $ErrorActionPreference = 'Stop'
